@@ -93,7 +93,21 @@ def main ():
                     if encontrado == False:
                         print ("Producto no encontrado")
             case 4:
-                pass
+                if len (codigos) == 0:
+                    print ("No hay productos cargados")
+                else:
+                    n = len (codigos)
+                    for i in range (n - 1):
+                        for j in range (n - 1 - i):
+                            if precios [j] > precios [j + 1]:
+                                precios [j], precios [j + 1] = precios [j + 1], precios [j]
+                                codigos [j], codigos [j + 1] = codigos [j + 1], codigos [j]
+                                nombres [j], nombres [j + 1] = nombres [j + 1], nombres [j]
+                                stocks [j], stocks [j + 1] = stocks [j + 1], stocks [j]
+                    print ("Productos ordenados por precio")
+                    for i in range (len(codigos)):
+                        print (f"Codigo: {codigos[i]}\nNombre: {nombres[i]}\nPrecio: {precios[i]}\nStock: {stocks[i]}")
+                        print ("------------------------------")
             case 5:
                 if len (codigos) == 0:
                     print ("No hay productos cargados")
